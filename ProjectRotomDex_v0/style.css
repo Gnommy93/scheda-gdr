@@ -1,0 +1,16 @@
+:root{
+--main:#5b1d1d;--accent:#8b2f2f;--glass:rgba(25,15,15,.62);--text:#f6f2ec;
+}
+body{margin:0;background:#111;display:grid;place-items:center;height:100vh;font-family:Segoe UI,sans-serif}
+.card{width:530px;height:520px;position:relative;overflow:hidden;border-radius:16px;border:3px solid #a97878;box-shadow:0 0 30px #000}
+.bg{position:absolute;inset:0;background:url('img/background.jpg') center/cover no-repeat,#333;}
+.overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.2),rgba(0,0,0,.05))}
+.tabs{display:flex;gap:4px;padding:10px}
+.tab{flex:1;background:var(--main);color:var(--text);border:none;padding:8px;border-radius:8px;cursor:pointer}
+.tab.active{background:var(--accent)}
+.content{position:absolute;left:20px;right:20px;bottom:20px;top:60px;background:var(--glass);backdrop-filter:blur(6px);border-radius:14px;padding:15px;color:var(--text);overflow:auto}
+.panel{display:none;animation:fade .25s}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.content::-webkit-scrollbar{width:8px}
+.content::-webkit-scrollbar-thumb{background:var(--accent);border-radius:8px}
